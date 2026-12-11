@@ -16,14 +16,20 @@ cp .env.example .env    # puis ajuster VITE_API_URL si besoin
 npm run dev             # http://localhost:5173
 ```
 
+## Images
+
+- Bannière de l'accueil : `public/images/banniere.jpg` (image libre de droits, ex. Unsplash).
+- Images des produits, catégories et photos de profil : envoyées au backend par les formulaires
+  (multer les enregistre dans `uploads/`), affichées avec `urlImage()`.
+
 ## Structure
 
 ```
 src/
-├── assets/       styles et images
+├── assets/       styles
 ├── components/   composants réutilisables (barre de navigation, cartes…)
 ├── router/       routes et protection des routes
-├── services/     appels à l'API avec axios (un fichier par ressource)
+├── services/     appels à l'API avec axios (api.js + un service par ressource)
 ├── stores/       état global avec Pinia
 └── views/        pages
 ```

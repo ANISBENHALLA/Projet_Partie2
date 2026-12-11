@@ -1,12 +1,5 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2328;
-  background: #fafafa;
+/* Styles en plus de Bootstrap */
+.navbar .router-link-exact-active {
+  color: #fff !important;
+  font-weight: 600;
 }
