@@ -3,3 +3,10 @@
   color: #fff !important;
   font-weight: 600;
 }
+
+/* Largeur automatique à partir des écrans moyens (Bootstrap n'a pas cette classe) */
+@media (min-width: 768px) {
+  .w-md-auto {
+    width: auto !important;
+  }
+}

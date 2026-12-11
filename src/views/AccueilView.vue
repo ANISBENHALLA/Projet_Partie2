@@ -10,6 +10,7 @@ const chargement = ref(true);
 const erreur = ref('');
 // Bannière : mettre une image libre de droits dans public/images/banniere.jpg
 const banniereOk = ref(true);
+const imageBanniere = '/images/banniere.jpg';
 
 onMounted(async () => {
   try {
@@ -45,7 +46,7 @@ onMounted(async () => {
         <div class="col-md-6">
           <img
             v-if="banniereOk"
-            src="/images/banniere.jpg"
+            :src="imageBanniere"
             class="img-fluid rounded-3 shadow"
             alt="Bureau avec ordinateur et accessoires"
             @error="banniereOk = false"
@@ -71,7 +72,7 @@ onMounted(async () => {
         <h2 class="h3 mb-3">Catégories</h2>
         <div class="row g-3">
           <div v-for="categorie in categories" :key="categorie.id_categorie" class="col-6 col-md-3">
-            <RouterLink :to="`/categories/${categorie.id_categorie}`" class="card h-100 text-decoration-none text-dark">
+            <RouterLink :to="{ path: '/produits', query: { categorie: categorie.id_categorie } }" class="card h-100 text-decoration-none text-dark">
               <img
                 v-if="categorie.image"
                 :src="urlImage(categorie.image)"
